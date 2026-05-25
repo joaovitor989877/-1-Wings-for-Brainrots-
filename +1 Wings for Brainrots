@@ -1,0 +1,70 @@
+local a=loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+local b=a:CreateWindow({Title="🟣 Venom Hub",Icon="rbxassetid://6031097222",Theme="Violet",Size=UDim2.fromOffset(520,480),MinimizeButton={Text="VH"}})
+local c=game:GetService("Players").LocalPlayer
+
+-- Anti outros jogos
+if game.PlaceId ~= 84332574190497 then
+    game.Players.LocalPlayer:Kick("🟣 Venom Hub → Só funciona em +1 Wings for Brainrots")
+    return
+end
+
+local function d(e)local f=nil local g=math.huge for _,h in pairs(workspace:GetDescendants())do if(h:IsA("MeshPart")or h:IsA("SpecialMesh"))and h.Name:find("Mesh")then local i=(e-h.Position).Magnitude if i<g then g=i f=h end end end return f end
+local function j()local k=c.Character local l=k and k:FindFirstChild("HumanoidRootPart")if not l then return false end for _,m in pairs(workspace:GetDescendants())do if m:IsA("ProximityPrompt")and m.Enabled then local n=m.Parent local o=n:IsA("Model")and n:GetPivot().Position or n.Position if(l.Position-o).Magnitude<=20 then if fireproximityprompt then fireproximityprompt(m)else m:InputHoldBegin()task.wait(0.15)m:InputHoldEnd()end return true end end end return false end
+local function m(n)local o=c.Character and c.Character:FindFirstChild("HumanoidRootPart")if not o then return end for _,p in pairs(workspace:GetDescendants())do if p.Name==n and p:IsA("BasePart")then firetouchinterest(o,p,0)task.wait()firetouchinterest(o,p,1)end end end
+local function q()local r=c.Character and c.Character:FindFirstChild("HumanoidRootPart")if not r then return end for _,s in pairs(workspace:GetDescendants())do if s:IsA("ProximityPrompt")then if s.ObjectText:lower():find("melhoria")or s.ActionText:lower():find("melhoria")then fireproximityprompt(s)end end if(s.Name=="UpgradePart"or(s.Parent and s.Parent.Name=="UpgradePart"))and s:IsA("BasePart")then firetouchinterest(r,s,0)task.wait()firetouchinterest(r,s,1)end end end
+
+local t=b:Tab({Title="Info",Icon="info"})
+t:Section({Title="👤 Sobre o Desenvolvedor"})t:Button({Title="Criador: João Vitor",Callback=function()end})
+t:Section({Title="📝 Sobre o Script"})
+t:Button({Title="Nome: Venom Hub",Callback=function()end})
+t:Button({Title="Versão: 1.0",Callback=function()end})
+t:Button({Title="Status: Atualizado 🟢",Callback=function()end})
+t:Button({Title="Jogo: +1 Wings for Brainrots 🦅",Callback=function()end})
+t:Button({Title="PlaceId: 84332574190497",Callback=function()end})
+
+local u=b:Tab({Title="Auto Farm",Icon="rbxassetid://6034287525"})
+u:Section({Title="🌌 Farms Especiais"})
+
+u:Toggle({Title="Auto Farm Cosmic",Default=false,Callback=function(v)getgenv()._C=v if v then task.spawn(function()while getgenv()._C do pcall(function()local w=c.Character:WaitForChild("HumanoidRootPart")local x=Vector3.new(43,3,6158)w.CFrame=CFrame.new(x)task.wait(0.3)local y=d(x)if y then w.CFrame=y.CFrame task.wait(0.2)end local z=j()if z then task.wait(0.5)w.CFrame=CFrame.new(23,3,-9)task.wait(1.5)end end)task.wait(1)end end)end end})
+
+u:Toggle({Title="Auto Farm God",Default=false,Callback=function(v)getgenv()._G=v if v then task.spawn(function()while getgenv()._G do pcall(function()local w=c.Character:WaitForChild("HumanoidRootPart")local x=Vector3.new(29,3,9998)w.CFrame=CFrame.new(x)task.wait(0.3)local y=d(x)if y then w.CFrame=y.CFrame task.wait(0.2)end local z=j()if z then task.wait(0.5)w.CFrame=CFrame.new(23,3,-9)task.wait(1.5)end end)task.wait(1)end end)end end})
+
+u:Section({Title="💰 Coleta & Upgrades"})
+u:Toggle({Title="Auto Cash",Default=false,Callback=function(v)getgenv()._Cash=v spawn(function()while getgenv()._Cash do m("CollectTouch")task.wait(0.3)end end)end})
+u:Toggle({Title="Auto Coin",Default=false,Callback=function(v)getgenv()._Coin=v if v then task.spawn(function()while getgenv()._Coin do pcall(function()local w=c.Character and c.Character:FindFirstChild("HumanoidRootPart")if w then for _,x in pairs(workspace:GetDescendants())do if x.Name=="CoinTouchPart"then firetouchinterest(w,x,0)task.wait(0.01)firetouchinterest(w,x,1)end end end end)task.wait(1)end end)end end})
+u:Toggle({Title="Auto Upgrade Pets",Default=false,Callback=function(v)getgenv()._Up=v spawn(function()while getgenv()._Up do q()task.wait(0.4)end end)end})
+u:Toggle({Title="Auto Claim Chest",Default=false,Callback=function(v)getgenv()._Chest=v if v then task.spawn(function()while getgenv()._Chest do pcall(function()if game.ReplicatedStorage:FindFirstChild("Views")then local y=game.ReplicatedStorage.Views:FindFirstChild("MeshClaimReward")if y then y:FireServer()end end end)task.wait(1)end end)end end})
+
+u:Section({Title="⚡ Compras & Rebirth"})
+u:Toggle({Title="Auto Rebirth",Default=false,Callback=function(v)getgenv()._Rebirth=v task.spawn(function()while getgenv()._Rebirth do pcall(function()if game.ReplicatedStorage:FindFirstChild("Events")then local y=game.ReplicatedStorage.Events if y:FindFirstChild("RequestRebirth")then y.RequestRebirth:FireServer()end end end)task.wait(0.5)end end)end})
+u:Toggle({Title="Auto Velocidade",Default=false,Callback=function(v)getgenv()._Speed=v task.spawn(function()while getgenv()._Speed do pcall(function()local y=game.ReplicatedStorage if y:FindFirstChild("Events")then local z=y.Events if z:FindFirstChild("RequestBaseUpgrade")then z.RequestBaseUpgrade:FireServer("Velocidade")z.RequestBaseUpgrade:FireServer("Speed")end end end)task.wait(0.2)end end)end})
+u:Toggle({Title="Auto Carregar",Default=false,Callback=function(v)getgenv()._Load=v task.spawn(function()while getgenv()._Load do pcall(function()local y=game.ReplicatedStorage if y:FindFirstChild("Events")then local z=y.Events if z:FindFirstChild("RequestSlotUpgrade")then z.RequestSlotUpgrade:FireServer("Carregar")end if z:FindFirstChild("RequestBaseUpgrade")then z.RequestBaseUpgrade:FireServer("Carregar")end end end)task.wait(0.2)end end)end})
+u:Toggle({Title="Auto Resistência",Default=false,Callback=function(v)getgenv()._Stam=v task.spawn(function()while getgenv()._Stam do pcall(function()if game.ReplicatedStorage:FindFirstChild("Events")then game.ReplicatedStorage.Events.RequestBaseUpgrade:FireServer("Stamina")end end)task.wait(0.1)end end)end})
+
+local aa=b:Tab({Title="Otimização",Icon="gear"})
+aa:Section({Title="⚙️ Anti Lag"})
+aa:Toggle({Title="Super Anti Lag",Default=false,Callback=function(v)if v then game:GetService("Lighting").GlobalShadows=false game:GetService("Lighting").FogEnd=9e9 for _,w in pairs(workspace:GetDescendants())do if w:IsA("BasePart")and not w:IsA("MeshPart")then w.Material=Enum.Material.SmoothPlastic w.Reflectance=0 elseif w:IsA("Texture")or w:IsA("Decal")then w:Destroy()elseif w:IsA("ParticleEmitter")or w:IsA("Trail")then w.Enabled=false end end end end})
+
+local ab=b:Tab({Title="Duplicação",Icon="copy"})
+local ac=1
+ab:Input({Title="Quantidade",Placeholder="Número",Default="1",Callback=function(v)ac=tonumber(v)or 1 end})
+ab:Button({Title="🔥 DUPLICAR ITEM",Callback=function()local ad=c.Character and c.Character:FindFirstChildOfClass("Tool")if not ad then return end for i=1,ac do local ae=ad:Clone()for _,af in pairs(ae:GetDescendants())do if af:IsA("LocalScript")then af.Disabled=false end end ae.Parent=c.Backpack task.wait(0.08)end end})
+
+local ag=b:Tab({Title="Exploit",Icon="shield"})
+ag:Section({Title="Movimentação"})
+ag:Input({Title="Velocidade",Default="100",Callback=function(v)if c.Character and c.Character:FindFirstChild("Humanoid")then c.Character.Humanoid.WalkSpeed=tonumber(v)or 16 end end})
+ag:Toggle({Title="Noclip",Default=false,Callback=function(v)getgenv()._NC=v spawn(function()while getgenv()._NC do if c.Character then for _,w in pairs(c.Character:GetDescendants())do if w:IsA("BasePart")then w.CanCollide=false end end end task.wait(0.1)end end)end})
+ag:Toggle({Title="Pulo Infinito",Default=false,Callback=function(v)getgenv()._InfJ=v end})
+ag:Button({Title="Menu Fly V3",Callback=function()loadstring(game:HttpGet("https://raw.githubusercontent.com/XNEOFF/FlyGuiV3/main/FlyGuiV3.txt"))()end})
+
+ag:Section({Title="Proteção"})
+ag:Toggle({Title="Imortalidade",Default=false,Callback=function(v)getgenv()._God=v spawn(function()while getgenv()._God do if c.Character and c.Character:FindFirstChild("Humanoid")then c.Character.Humanoid.Health=100 c.Character.Humanoid.MaxHealth=9e9 end task.wait(0.3)end end)end})
+
+local ah=b:Tab({Title="Teleportes",Icon="location"})
+ah:Button({Title="Área God",Callback=function()if c.Character and c.Character:FindFirstChild("HumanoidRootPart")then c.Character.HumanoidRootPart.CFrame=CFrame.new(-0.34,9.82,9981.17)end end})
+ah:Button({Title="Área Cósmica",Callback=function()if c.Character and c.Character:FindFirstChild("HumanoidRootPart")then c.Character.HumanoidRootPart.CFrame=CFrame.new(0.32,8.70,6097.38)end end})
+ah:Button({Title="Spawn",Callback=function()if c.Character and c.Character:FindFirstChild("HumanoidRootPart")then c.Character.HumanoidRootPart.CFrame=CFrame.new(0,10,0)end end})
+
+game:GetService("UserInputService").JumpRequest:Connect(function()if getgenv()._InfJ and c.Character and c.Character:FindFirstChild("Humanoid")then c.Character.Humanoid:ChangeState("Jumping")end end)
+
+print("✅ 🟣 Venom Hub [MAX OFUSCADO] carregado - +1 Wings for Brainrots")
